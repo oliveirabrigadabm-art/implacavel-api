@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: implacavel-pdf-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: BG_B64
+        sync: false
+      - key: CAPA_B64
+        sync: false
